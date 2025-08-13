@@ -1,0 +1,54 @@
+// .btn-action {
+//   background: none;
+//   padding: 8px;
+//   cursor: pointer;
+//   border-radius: 50%;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   border: none;
+//   transition: all 0.2s ease-in-out;
+//   margin: 0 2px;
+//   width: 36px;
+// }
+
+.contacts-table{
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: none; 
+  border: 1px solid #837F89;
+}
+
+.contacts-table thead th + th,
+.contacts-table tbody td + td{
+  border-left: 1px solid #837F89;
+}
+
+.contacts-table tbody tr + tr td{
+  border-top: 1px solid #837F89;
+}
+
+.contacts-table thead th,
+.contacts-table tbody td{
+  padding: 8px;
+}
+
+// // .contacts-table thead th{
+// //   border: none;
+  
+// }
+
+// .contacts-table tbody td{
+//   border: none;
+// }
+// // .btn-action:hover {
+// //   background-color: white;
+// // }
+
+// .action-buttons {
+//   display: flex;
+//   margin-left: -20px;
+//   // justify-content: center;
+//   // align-items: center;
+// }

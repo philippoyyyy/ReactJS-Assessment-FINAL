@@ -1,0 +1,52 @@
+{
+  "contacts": [
+    {
+      "id": "0001",
+      "name": "Jay Contrerasss",
+      "contactNumber": "09171234567",
+      "email": "kamikazeegod@gmail.com"
+    },
+    {
+      "id": "0003",
+      "name": "Miki Jills",
+      "contactNumber": "09206002222",
+      "email": "keyboardista@gmail.com"
+    },
+    {
+      "id": "0004",
+      "name": "Jose Luis Linao",
+      "contactNumber": "09171234456",
+      "email": "kamikazeeprince@gmail.com"
+    },
+    {
+      "id": "0005",
+      "name": "Allan Burdeos",
+      "contactNumber": "09176666666",
+      "email": "allan_burdeos@gmail.com"
+    },
+    {
+      "id": "0006",
+      "name": "Mark Estacio",
+      "contactNumber": "09176666661",
+      "email": "mark_estacio@gmail.com"
+    },
+    {
+      "id": "0007",
+      "name": "Jianelli Lubiano",
+      "contactNumber": "09178887777",
+      "email": "kamikazeeprincess@gmail.com"
+    },
+    {
+      "id": "0008",
+      "name": "Led Zeppelin Tuyay",
+      "contactNumber": "09174441234",
+      "email": "led_zt@gmail.com"
+    },
+    {
+      "id": "0009",
+      "name": "Sep Ronooo",
+      "contactNumber": "09174441234",
+      "email": "sep_of_typecast@gmail.com"
+    }
+  ]
+}

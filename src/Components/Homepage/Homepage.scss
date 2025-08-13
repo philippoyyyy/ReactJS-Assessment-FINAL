@@ -1,0 +1,49 @@
+.btn-add{
+    border: #A100FF;
+    font-size: 15px;
+    color: white;  
+    background-color: #A100FF;
+}
+
+.btn-add:hover{
+    background-color: rgb(54, 56, 210);
+    border-radius: 20px;
+}
+
+.buttonsHM{
+    margin-right: -13px;
+    margin-bottom: -50px;
+}
+
+.btn-grid{
+    background-color: #F7F7F7;
+    border: none;
+}
+
+.btn-grid.inactive{
+  color: #a9a4a4;
+}
+
+.btn-menu{
+    background-color: #F7F7F7;
+    border: none;
+}
+
+.btn-menu.inactive{
+  color: #a9a4a4;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 900, "GRAD" 0, "opsz" 24;
+  font-size: 20px;
+}
+
+
+
+// /* Responsive adjustments */
+// @media (max-width: 768px) {
+//   .customer-grid {
+//     grid-template-columns: 1fr;
+//     gap: 15px;
+//   }
+// }

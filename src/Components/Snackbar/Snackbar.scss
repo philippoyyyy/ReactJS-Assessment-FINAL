@@ -1,0 +1,48 @@
+.snackbar {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: #002d1f;
+  background: #05F0A5;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  z-index: 1000;
+  animation: snackbar-slide-in 180ms ease-out;
+}
+
+.snackbar-icon {
+  font-size: 20px;
+}
+
+.snackbar-text {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+// .snackbar-close {
+//   appearance: none;
+//   background: transparent;
+//   border: none;
+//   color: inherit;
+//   cursor: pointer;
+//   padding: 2px;
+//   margin-left: 6px;
+//   border-radius: 4px;
+// }
+
+@keyframes snackbar-slide-in {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+

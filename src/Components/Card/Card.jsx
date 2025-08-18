@@ -68,9 +68,9 @@ function Card({ refreshKey = 0, onEdit }) {
     );
   };
 
-  // if (error) {
-  //   return <div style={{ color: 'red' }}>Error: {error}</div>;
-  // }
+  if (error) {
+    return <div style={{ color: 'red' }}>Error: {error}</div>;
+  }
 
   return (
     <div className="card-grid-container">

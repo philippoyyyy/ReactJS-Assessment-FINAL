@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import "./Homepage.scss";
 import Table from '../Table/Table.jsx'
 import Card from '../Card/Card.jsx'
@@ -7,8 +7,8 @@ import Snackbar from "../Snackbar/Snackbar.jsx";
 
 function Homepage() {
   const [showTable, setShowTable] = useState(false);
-  const [showCard, setShowCard] = useState(true); // Changed to true to show card by default
-  const [activeButton, setActiveButton] = useState('grid'); // Track which button is active
+  const [showCard, setShowCard] = useState(true); 
+  const [activeButton, setActiveButton] = useState('grid');
   const [refreshKey, setRefreshKey] = useState(0);
   const modalRef = useRef(null);
   const [snackbarOpen, setSnackbarOpen] = useState(false);
@@ -17,13 +17,13 @@ function Homepage() {
   const handleMenuClick = () => {
     setShowTable(true);
     setShowCard(false);
-    setActiveButton('list'); // Set list button as active
+    setActiveButton('list'); 
   };
 
   const handleGridClick = () => {
     setShowCard(true);
     setShowTable(false);
-    setActiveButton('grid'); // Set grid button as active
+    setActiveButton('grid'); 
   };
 
   const handleEditContact = (contact) => {

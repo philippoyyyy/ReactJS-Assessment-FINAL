@@ -19,7 +19,6 @@ function Modal({ onAdded, onEdited }, ref) {
   useEffect(() => {
     if (!isOpen) return;
     let isCancelled = false;
-    // Only load contacts list when adding (for id computation)
     if (mode === "add") {
       fetch("http://localhost:3001/contacts")
         .then((res) => {
@@ -30,7 +29,6 @@ function Modal({ onAdded, onEdited }, ref) {
           if (!isCancelled) setContactsSnapshot(Array.isArray(data) ? data : []);
         })
         .catch(() => {
-          // Non-blocking: we can still submit with a fallback id strategy
           if (!isCancelled) setContactsSnapshot([]);
         });
     }
@@ -68,14 +66,14 @@ function Modal({ onAdded, onEdited }, ref) {
     resetForm();
   };
 
-  const isValidEmail = (value) => {
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailPattern.test(value.trim());
-  };
-
   const isValidContactNumber = (value) => {
     const trimmed = String(value).trim();
     return /^\d{11}$/.test(trimmed);
+  };
+
+  const isValidEmail = (value) => {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailPattern.test(value.trim());
   };
 
   const computeNextId = () => {
@@ -95,7 +93,6 @@ function Modal({ onAdded, onEdited }, ref) {
     return padded;
   };
 
-  // Expose open methods to parent via ref
   useImperativeHandle(ref, () => ({
     openForAdd: () => {
       setMode("add");
@@ -129,7 +126,7 @@ function Modal({ onAdded, onEdited }, ref) {
       return;
     }
     setIsSubmitting(true);
-    setServerError("");
+    setServerError("loading...");
     try {
       if (mode === "add") {
         const newContact = {
@@ -143,7 +140,7 @@ function Modal({ onAdded, onEdited }, ref) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(newContact),
         });
-        if (!res.ok) throw new Error("Failed to save contact");
+        // if (!res.ok) throw new Error("Failed to save contact");
         handleClose();
         if (typeof onAdded === "function") onAdded();
       } else {
@@ -164,9 +161,8 @@ function Modal({ onAdded, onEdited }, ref) {
         handleClose();
         if (typeof onEdited === "function") onEdited();
       }
-    } catch (err) {
-      setServerError("Could not save contact. Please try again.");
-    } finally {
+    } 
+    finally {
       setIsSubmitting(false);
     }
   };
@@ -186,7 +182,7 @@ function Modal({ onAdded, onEdited }, ref) {
         className="btn-add fw-bold mt-20 text-white py-2 px-4 mt-3 rounded-5"
         onClick={handleOpen}
       >
-        Add New Costumer
+        Add New Customer
       </button>
 
       {isOpen && (
@@ -264,7 +260,8 @@ function Modal({ onAdded, onEdited }, ref) {
                     (mode === "edit" && !hasUserChanges)
                   }
                 >
-                  {isSubmitting ? (mode === "edit" ? "Saving..." : "Adding...") : (mode === "edit" ? "Save Changes" : "Add Contacts")}
+                  {isSubmitting ? (mode === "edit" ? "Saving..." : "Adding...") 
+                  : (mode === "edit" ? "Save Changes" : "Add Contact")}
                 </button>
               </div>
               </div>

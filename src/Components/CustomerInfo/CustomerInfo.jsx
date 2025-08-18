@@ -6,8 +6,8 @@ function CustomerInfo() {
   const navigate = useNavigate();
   const { id } = useParams();
   const [contact, setContact] = useState(null);
-  const [setError] = useState(null);
-  const [setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     if (!id) {
@@ -32,21 +32,6 @@ function CustomerInfo() {
   const handleGoBack = () => {
     navigate("/homepage", { replace: true });
   };
-
-//   if (isLoading) {
-//     return <div className="container mt-5">Loading...</div>;
-//   }
-
-//   if (error) {
-//     return (
-//       <div className="container mt-5">
-//         <button className="btn-back" onClick={handleGoBack}>
-//           <span className="material-symbols-outlined">arrow_back</span>
-//         </button>
-//         <div style={{ color: "red" }}>Error: {error}</div>
-//       </div>
-//     );
-//   }
 
     if (!contact || !contact.id) {
       return (
